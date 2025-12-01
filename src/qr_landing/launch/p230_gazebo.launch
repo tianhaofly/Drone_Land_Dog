@@ -1,0 +1,51 @@
+<launch>
+    <!-- 设置Gazebo模型路径-->
+     <env name = "GAZEBO_MODEL_PATH" value = "$(GAZEBO_MODEL_PATH):$(env HOME)/.gazebo/models:$(find qr_landing)/worlds" />
+
+    <!--启动Gazebo仿真环境-->
+    <include file = "$(find gazebo_ros)/launch/empty_world.launch">
+        <!--参数设置，制定加载的世界文件-->
+        <arg name = "world_name" value = "$(find qr_landing)/worlds/p230/p230.world"/>
+        <!--设置Gazebo仿真是否暂停。这里设置false，表示仿真启动时不会暂停-->
+        <arg name = "paused" value = "false"/>
+        <!--使用ROS时间。true表示仿真会使用ROS时间系统，通常在与ROS系统集成时需要这样做-->
+        <arg name ="use_sim_time" value = "true"/>
+        <!--是否启用Gazebo GUI界面。设置为true，表示会自动带GUI的Gazebo界面-->
+        <arg name = "gui" value = "true"/>
+        <arg name = "headless" value="false"/>
+        <arg name = "debug" value="false"/>
+        <!--是否输出详细日志-->
+        <arg name = "verbose" value="true"/>
+        <!--是否崩溃后重启-->
+        <arg name = "respawn_gazebo" value = "false"/>
+    </include>
+
+    <!--启动MAVROS-->
+    <include file = "$(find mavros)/launch/px4.launch">
+        <arg name="fcu_url" value="udp://:14540@127.0.0.1:14557"/>
+    </include>
+
+    
+    <!--服务器智能等待程序响应-->
+    <!-- <node name="wait_for_gazebo" pkg ="rosrun" type="rosrun"
+          args="gazebo_ros wait_for_gazebo_name:wait_for_gazebo" /> -->
+    <!--
+        -sdf   加载sdf文件
+        -file  路径
+        -model 在gazebo中的名字
+        -x/y/z 在坐标系的位置
+    -->
+    <!--
+        bash -c:启动bash并执行后续命令行
+        echo “等待xx”：打印字符
+        sleep 15：等待15秒
+        $0 $@：执行原始命令
+    -->
+    <!-- 直接加载SDF文件 -->
+    <!-- <node name="spawn_p230" pkg="gazebo_ros" type="spawn_model" 
+          args = "-sdf -file /home/tianhaofly/.gazebo/models/p230/p230.sdf -model p230 -x 0 -y 0 -z 10"
+          output="screen"
+          launch-prefix="bash -c 'sleep 8; $0 $@'"/> -->
+          <!-- launch-prefix="bash -c 'sleep 8; $0 $@'" -->
+          <!-- launch-prefix="bash -c 'echo &quot;Gazebo已就绪,开始生成无人机。。。&quot;;$0 $@'" -->
+</launch>

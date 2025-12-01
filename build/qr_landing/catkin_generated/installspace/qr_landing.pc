@@ -1,0 +1,8 @@
+prefix=/home/tianhaofly/Drone_ws_ROS1/install
+
+Name: qr_landing
+Description: Description of qr_landing
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: cv_bridge geometry_msgs image_transport rospy sensor_msgs std_msgs

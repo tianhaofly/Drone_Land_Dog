@@ -1,0 +1,1037 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version='1.7'>
+  <model name='go2w_description'>
+    <link name='base'>
+      <inertial>
+        <pose>0.021189 0 -0.005372 0 -0 0</pose>
+        <mass>6.923</mass>
+        <inertia>
+          <ixx>0.0245024</ixx>
+          <ixy>0.00012166</ixy>
+          <ixz>0.0014957</ixz>
+          <iyy>0.0982429</iyy>
+          <iyz>-3.12e-05</iyz>
+          <izz>0.107163</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.3762 0.0935 0.114</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='base_fixed_joint_lump__Head_upper_collision_1'>
+        <pose>0.285 0 0.01 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.09</length>
+            <radius>0.06</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='base_fixed_joint_lump__Head_lower_collision_2'>
+        <pose>0.293 0 -0.06 0 -0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.06</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name='base_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FL_hip_joint' type='revolute'>
+      <pose relative_to='base'>0.1934 0.0465 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>FL_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>1.0472</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FL_hip'>
+      <pose relative_to='FL_hip_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.0054 0.00194 -0.000105 0 -0 0</pose>
+        <mass>0.678</mass>
+        <inertia>
+          <ixx>0.00048</ixx>
+          <ixy>-3.01e-06</ixy>
+          <ixz>1.11e-06</ixz>
+          <iyy>0.000884</iyy>
+          <iyz>-1.42e-06</iyz>
+          <izz>0.000596</izz>
+        </inertia>
+      </inertial>
+      <collision name='FL_hip_collision'>
+        <pose>0 0.08 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='FL_hip_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FL_thigh_joint' type='revolute'>
+      <pose relative_to='FL_hip'>0 0.0955 0 0 -0 0</pose>
+      <parent>FL_hip</parent>
+      <child>FL_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.5708</lower>
+          <upper>3.4907</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FL_thigh'>
+      <pose relative_to='FL_thigh_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.00374 -0.0223 -0.0327 0 -0 0</pose>
+        <mass>1.152</mass>
+        <inertia>
+          <ixx>0.00584</ixx>
+          <ixy>8.72e-05</ixy>
+          <ixz>-0.000289</ixz>
+          <iyy>0.0058</iyy>
+          <iyz>0.000808</iyz>
+          <izz>0.00103</izz>
+        </inertia>
+      </inertial>
+      <collision name='FL_thigh_collision'>
+        <pose>0 0 -0.1065 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.11 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='FL_thigh_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/thigh.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FL_calf_joint' type='revolute'>
+      <pose relative_to='FL_thigh'>0 0 -0.213 0 -0 0</pose>
+      <parent>FL_thigh</parent>
+      <child>FL_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.7227</lower>
+          <upper>-0.83776</upper>
+          <effort>35.55</effort>
+          <velocity>20.07</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FL_calf'>
+      <pose relative_to='FL_calf_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.001055 0.007887 -0.204956 0 -0 0</pose>
+        <mass>0.8</mass>
+        <inertia>
+          <ixx>0.00363822</ixx>
+          <ixy>7.81908e-06</ixy>
+          <ixz>-5.87152e-05</ixz>
+          <iyy>0.00424698</iyy>
+          <iyz>0.000160318</iyz>
+          <izz>0.00105161</izz>
+        </inertia>
+      </inertial>
+      <collision name='FL_calf_collision'>
+        <pose>0.008 0 -0.06 0 -0.21 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12</length>
+            <radius>0.012</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FL_calflower_collision_1'>
+        <pose>0.02 0 -0.148 0 0.05 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.065</length>
+            <radius>0.011</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FL_calflower1_collision_2'>
+        <pose>0.008013 0 -0.18745 0 0.53 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.0155</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FL_calf_fixed_joint_lump__FL_foot_motor_collision_3'>
+        <pose>0 0.01 -0.2264 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.05</length>
+            <radius>0.05</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='FL_calf_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/calf.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FL_foot_joint' type='revolute'>
+      <pose relative_to='FL_calf'>0 0 -0.2264 0 -0 0</pose>
+      <parent>FL_calf</parent>
+      <child>FL_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FL_foot'>
+      <pose relative_to='FL_foot_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.06 0 0 -0 0</pose>
+        <mass>0.52</mass>
+        <inertia>
+          <ixx>0.0007</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0012</iyy>
+          <iyz>0</iyz>
+          <izz>0.0007</izz>
+        </inertia>
+      </inertial>
+      <collision name='FL_foot_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='FL_foot_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FR_hip_joint' type='revolute'>
+      <pose relative_to='base'>0.1934 -0.0465 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>FR_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>1.0472</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FR_hip'>
+      <pose relative_to='FR_hip_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.0054 -0.00194 -0.000105 0 -0 0</pose>
+        <mass>0.678</mass>
+        <inertia>
+          <ixx>0.00048</ixx>
+          <ixy>3.01e-06</ixy>
+          <ixz>1.11e-06</ixz>
+          <iyy>0.000884</iyy>
+          <iyz>1.42e-06</iyz>
+          <izz>0.000596</izz>
+        </inertia>
+      </inertial>
+      <collision name='FR_hip_collision'>
+        <pose>0 -0.08 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='FR_hip_visual'>
+        <pose>0 0 0 3.1415 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FR_thigh_joint' type='revolute'>
+      <pose relative_to='FR_hip'>0 -0.0955 0 0 -0 0</pose>
+      <parent>FR_hip</parent>
+      <child>FR_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.5708</lower>
+          <upper>3.4907</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FR_thigh'>
+      <pose relative_to='FR_thigh_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.00374 0.0223 -0.0327 0 -0 0</pose>
+        <mass>1.152</mass>
+        <inertia>
+          <ixx>0.00584</ixx>
+          <ixy>-8.72e-05</ixy>
+          <ixz>-0.000289</ixz>
+          <iyy>0.0058</iyy>
+          <iyz>-0.000808</iyz>
+          <izz>0.00103</izz>
+        </inertia>
+      </inertial>
+      <collision name='FR_thigh_collision'>
+        <pose>0 0 -0.1065 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.11 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='FR_thigh_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/thigh_mirror.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FR_calf_joint' type='revolute'>
+      <pose relative_to='FR_thigh'>0 0 -0.213 0 -0 0</pose>
+      <parent>FR_thigh</parent>
+      <child>FR_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.7227</lower>
+          <upper>-0.83776</upper>
+          <effort>35.55</effort>
+          <velocity>20.07</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FR_calf'>
+      <pose relative_to='FR_calf_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.001055 -0.007887 -0.204956 0 -0 0</pose>
+        <mass>0.8</mass>
+        <inertia>
+          <ixx>0.00363822</ixx>
+          <ixy>-7.81908e-06</ixy>
+          <ixz>-5.87152e-05</ixz>
+          <iyy>0.00424698</iyy>
+          <iyz>-0.000160318</iyz>
+          <izz>0.00105161</izz>
+        </inertia>
+      </inertial>
+      <collision name='FR_calf_collision'>
+        <pose>0.01 0 -0.06 0 -0.2 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12</length>
+            <radius>0.013</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FR_calflower_collision_1'>
+        <pose>0.02 0 -0.148 0 0.05 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.065</length>
+            <radius>0.011</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FR_calflower1_collision_2'>
+        <pose>0.008013 0 -0.18745 0 0.53 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.0155</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='FR_calf_fixed_joint_lump__FR_foot_motor_collision_3'>
+        <pose>0 -0.01 -0.2264 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.05</length>
+            <radius>0.05</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='FR_calf_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/calf_mirror.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='FR_foot_joint' type='revolute'>
+      <pose relative_to='FR_calf'>0 0 -0.2264 0 -0 0</pose>
+      <parent>FR_calf</parent>
+      <child>FR_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='FR_foot'>
+      <pose relative_to='FR_foot_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.06 0 0 -0 0</pose>
+        <mass>0.52</mass>
+        <inertia>
+          <ixx>0.0007</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0012</iyy>
+          <iyz>0</iyz>
+          <izz>0.0007</izz>
+        </inertia>
+      </inertial>
+      <collision name='FR_foot_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='FR_foot_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RL_hip_joint' type='revolute'>
+      <pose relative_to='base'>-0.1934 0.0465 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>RL_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>1.0472</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RL_hip'>
+      <pose relative_to='RL_hip_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.0054 0.00194 -0.000105 0 -0 0</pose>
+        <mass>0.678</mass>
+        <inertia>
+          <ixx>0.00048</ixx>
+          <ixy>3.01e-06</ixy>
+          <ixz>-1.11e-06</ixz>
+          <iyy>0.000884</iyy>
+          <iyz>-1.42e-06</iyz>
+          <izz>0.000596</izz>
+        </inertia>
+      </inertial>
+      <collision name='RL_hip_collision'>
+        <pose>0 0.08 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='RL_hip_visual'>
+        <pose>0 0 0 3.14159 9.3e-05 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RL_thigh_joint' type='revolute'>
+      <pose relative_to='RL_hip'>0 0.0955 0 0 -0 0</pose>
+      <parent>RL_hip</parent>
+      <child>RL_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.5236</lower>
+          <upper>4.5379</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RL_thigh'>
+      <pose relative_to='RL_thigh_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.00374 -0.0223 -0.0327 0 -0 0</pose>
+        <mass>1.152</mass>
+        <inertia>
+          <ixx>0.00584</ixx>
+          <ixy>8.72e-05</ixy>
+          <ixz>-0.000289</ixz>
+          <iyy>0.0058</iyy>
+          <iyz>0.000808</iyz>
+          <izz>0.00103</izz>
+        </inertia>
+      </inertial>
+      <collision name='RL_thigh_collision'>
+        <pose>0 0 -0.1065 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.11 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='RL_thigh_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/thigh.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RL_calf_joint' type='revolute'>
+      <pose relative_to='RL_thigh'>0 0 -0.213 0 -0 0</pose>
+      <parent>RL_thigh</parent>
+      <child>RL_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.7227</lower>
+          <upper>-0.83776</upper>
+          <effort>35.55</effort>
+          <velocity>20.07</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RL_calf'>
+      <pose relative_to='RL_calf_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.001055 0.007887 -0.204956 0 -0 0</pose>
+        <mass>0.8</mass>
+        <inertia>
+          <ixx>0.00363822</ixx>
+          <ixy>7.81908e-06</ixy>
+          <ixz>-5.87152e-05</ixz>
+          <iyy>0.00424698</iyy>
+          <iyz>0.000160318</iyz>
+          <izz>0.00105161</izz>
+        </inertia>
+      </inertial>
+      <collision name='RL_calf_collision'>
+        <pose>0.01 0 -0.06 0 -0.2 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12</length>
+            <radius>0.013</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RL_calflower_collision_1'>
+        <pose>0.02 0 -0.148 0 0.05 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.065</length>
+            <radius>0.011</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RL_calflower1_collision_2'>
+        <pose>0.008013 0 -0.18745 0 0.53 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.0155</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RL_calf_fixed_joint_lump__RL_foot_motor_collision_3'>
+        <pose>0 0.01 -0.2264 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.05</length>
+            <radius>0.05</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='RL_calf_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/calf.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RL_foot_joint' type='revolute'>
+      <pose relative_to='RL_calf'>0 0 -0.2264 0 -0 0</pose>
+      <parent>RL_calf</parent>
+      <child>RL_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RL_foot'>
+      <pose relative_to='RL_foot_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0.06 0 0 -0 0</pose>
+        <mass>0.52</mass>
+        <inertia>
+          <ixx>0.0007</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0012</iyy>
+          <iyz>0</iyz>
+          <izz>0.0007</izz>
+        </inertia>
+      </inertial>
+      <collision name='RL_foot_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='RL_foot_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RR_hip_joint' type='revolute'>
+      <pose relative_to='base'>-0.1934 -0.0465 0 0 -0 0</pose>
+      <parent>base</parent>
+      <child>RR_hip</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.0472</lower>
+          <upper>1.0472</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RR_hip'>
+      <pose relative_to='RR_hip_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.0054 -0.00194 -0.000105 0 -0 0</pose>
+        <mass>0.678</mass>
+        <inertia>
+          <ixx>0.00048</ixx>
+          <ixy>-3.01e-06</ixy>
+          <ixz>-1.11e-06</ixz>
+          <iyy>0.000884</iyy>
+          <iyz>1.42e-06</iyz>
+          <izz>0.000596</izz>
+        </inertia>
+      </inertial>
+      <collision name='RR_hip_collision'>
+        <pose>0 -0.08 0 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.04</length>
+            <radius>0.046</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='RR_hip_visual'>
+        <pose>0 0 0 -9.3e-05 9.3e-05 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/hip.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RR_thigh_joint' type='revolute'>
+      <pose relative_to='RR_hip'>0 -0.0955 0 0 -0 0</pose>
+      <parent>RR_hip</parent>
+      <child>RR_thigh</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.5236</lower>
+          <upper>4.5379</upper>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RR_thigh'>
+      <pose relative_to='RR_thigh_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.00374 0.0223 -0.0327 0 -0 0</pose>
+        <mass>1.152</mass>
+        <inertia>
+          <ixx>0.00584</ixx>
+          <ixy>-8.72e-05</ixy>
+          <ixz>-0.000289</ixz>
+          <iyy>0.0058</iyy>
+          <iyz>-0.000808</iyz>
+          <izz>0.00103</izz>
+        </inertia>
+      </inertial>
+      <collision name='RR_thigh_collision'>
+        <pose>0 0 -0.1065 0 1.5708 0</pose>
+        <geometry>
+          <box>
+            <size>0.11 0.0245 0.034</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='RR_thigh_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/thigh_mirror.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RR_calf_joint' type='revolute'>
+      <pose relative_to='RR_thigh'>0 0 -0.213 0 -0 0</pose>
+      <parent>RR_thigh</parent>
+      <child>RR_calf</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.7227</lower>
+          <upper>-0.83776</upper>
+          <effort>35.55</effort>
+          <velocity>20.07</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RR_calf'>
+      <pose relative_to='RR_calf_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.001055 -0.007887 -0.204956 0 -0 0</pose>
+        <mass>0.8</mass>
+        <inertia>
+          <ixx>0.00363822</ixx>
+          <ixy>-7.81908e-06</ixy>
+          <ixz>-5.87152e-05</ixz>
+          <iyy>0.00424698</iyy>
+          <iyz>-0.000160318</iyz>
+          <izz>0.00105161</izz>
+        </inertia>
+      </inertial>
+      <collision name='RR_calf_collision'>
+        <pose>0.01 0 -0.06 0 -0.2 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.12</length>
+            <radius>0.013</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RR_calflower_collision_1'>
+        <pose>0.02 0 -0.148 0 0.05 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.065</length>
+            <radius>0.011</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RR_calflower1_collision_2'>
+        <pose>0.008013 0 -0.18745 0 0.53 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.03</length>
+            <radius>0.0155</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name='RR_calf_fixed_joint_lump__RR_foot_motor_collision_3'>
+        <pose>0 -0.01 -0.2264 1.5708 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.05</length>
+            <radius>0.05</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='RR_calf_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/calf_mirror.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='RR_foot_joint' type='revolute'>
+      <pose relative_to='RR_calf'>0 0 -0.2264 0 -0 0</pose>
+      <parent>RR_calf</parent>
+      <child>RR_foot</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <effort>23.7</effort>
+          <velocity>30.1</velocity>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='RR_foot'>
+      <pose relative_to='RR_foot_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 -0.06 0 0 -0 0</pose>
+        <mass>0.52</mass>
+        <inertia>
+          <ixx>0.0007</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0012</iyy>
+          <iyz>0</iyz>
+          <izz>0.0007</izz>
+        </inertia>
+      </inertial>
+      <collision name='RR_foot_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='RR_foot_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://go2w_description/dae/right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <frame name='Head_lower_joint' attached_to='Head_upper'>
+      <pose>0.008 0 -0.07 0 -0 0</pose>
+    </frame>
+    <frame name='Head_lower' attached_to='Head_lower_joint'/>
+    <frame name='Head_upper_joint' attached_to='base'>
+      <pose>0.285 0 0.01 0 -0 0</pose>
+    </frame>
+    <frame name='Head_upper' attached_to='Head_upper_joint'/>
+    <frame name='imu_joint' attached_to='base'>
+      <pose>-0.02557 0 0.04232 0 -0 0</pose>
+    </frame>
+    <frame name='imu' attached_to='imu_joint'/>
+    <frame name='radar_joint' attached_to='base'>
+      <pose>0.28945 0 -0.046825 3.14159 0.263393 3.14159</pose>
+    </frame>
+    <frame name='radar' attached_to='radar_joint'/>
+    <frame name='FL_calflower1_joint' attached_to='FL_calflower'>
+      <pose>-0.01 0 -0.04 0 0.48 0</pose>
+    </frame>
+    <frame name='FL_calflower1' attached_to='FL_calflower1_joint'/>
+    <frame name='FL_calflower_joint' attached_to='FL_calf'>
+      <pose>0.02 0 -0.148 0 0.05 0</pose>
+    </frame>
+    <frame name='FL_calflower' attached_to='FL_calflower_joint'/>
+    <frame name='FL_foot_motor_joint' attached_to='FL_calf'>
+      <pose>-0 0.01 -0.2264 0 -0 0</pose>
+    </frame>
+    <frame name='FL_foot_motor' attached_to='FL_foot_motor_joint'/>
+    <frame name='FR_calflower1_joint' attached_to='FR_calflower'>
+      <pose>-0.01 0 -0.04 0 0.48 0</pose>
+    </frame>
+    <frame name='FR_calflower1' attached_to='FR_calflower1_joint'/>
+    <frame name='FR_calflower_joint' attached_to='FR_calf'>
+      <pose>0.02 0 -0.148 0 0.05 0</pose>
+    </frame>
+    <frame name='FR_calflower' attached_to='FR_calflower_joint'/>
+    <frame name='FR_foot_motor_joint' attached_to='FR_calf'>
+      <pose>0 -0.01 -0.2264 0 -0 0</pose>
+    </frame>
+    <frame name='FR_foot_motor' attached_to='FR_foot_motor_joint'/>
+    <frame name='RL_calflower1_joint' attached_to='RL_calflower'>
+      <pose>-0.01 0 -0.04 0 0.48 0</pose>
+    </frame>
+    <frame name='RL_calflower1' attached_to='RL_calflower1_joint'/>
+    <frame name='RL_calflower_joint' attached_to='RL_calf'>
+      <pose>0.02 0 -0.148 0 0.05 0</pose>
+    </frame>
+    <frame name='RL_calflower' attached_to='RL_calflower_joint'/>
+    <frame name='RL_foot_motor_joint' attached_to='RL_calf'>
+      <pose>0 0.01 -0.2264 0 -0 0</pose>
+    </frame>
+    <frame name='RL_foot_motor' attached_to='RL_foot_motor_joint'/>
+    <frame name='RR_calflower1_joint' attached_to='RR_calflower'>
+      <pose>-0.01 0 -0.04 0 0.48 0</pose>
+    </frame>
+    <frame name='RR_calflower1' attached_to='RR_calflower1_joint'/>
+    <frame name='RR_calflower_joint' attached_to='RR_calf'>
+      <pose>0.02 0 -0.148 0 0.05 0</pose>
+    </frame>
+    <frame name='RR_calflower' attached_to='RR_calflower_joint'/>
+    <frame name='RR_foot_motor_joint' attached_to='RR_calf'>
+      <pose>0 -0.01 -0.2264 0 -0 0</pose>
+    </frame>
+    <frame name='RR_foot_motor' attached_to='RR_foot_motor_joint'/>
+  </model>
+</sdf>
