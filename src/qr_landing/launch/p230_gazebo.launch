@@ -1,5 +1,6 @@
 <launch>
     <!-- 设置Gazebo模型路径-->
+    <!--告知launch哪里去找gazebo路径-->
      <env name = "GAZEBO_MODEL_PATH" value = "$(GAZEBO_MODEL_PATH):$(env HOME)/.gazebo/models:$(find qr_landing)/worlds" />
 
     <!--启动Gazebo仿真环境-->
@@ -12,7 +13,9 @@
         <arg name ="use_sim_time" value = "true"/>
         <!--是否启用Gazebo GUI界面。设置为true，表示会自动带GUI的Gazebo界面-->
         <arg name = "gui" value = "true"/>
+        <!--是否起用gui-->
         <arg name = "headless" value="false"/>
+        <!--是否启用无头界面-->
         <arg name = "debug" value="false"/>
         <!--是否输出详细日志-->
         <arg name = "verbose" value="true"/>

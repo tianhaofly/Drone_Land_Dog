@@ -68,3 +68,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/qr_landing" TYPE PROGRAM FILES "/home/tianhaofly/Drone_ws_ROS1/src/qr_landing/scripts/*.py")
 endif()
 
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/qr_landing" TYPE PROGRAM FILES "/home/tianhaofly/Drone_ws_ROS1/src/qr_landing/scripts/start_px4.sh")
+endif()
+

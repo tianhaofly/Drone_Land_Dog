@@ -2,4 +2,4 @@
 source_root_dir = '/home/tianhaofly/Drone_ws_ROS1/src'
 whitelisted_packages = ''.split(';') if '' != '' else []
 blacklisted_packages = ''.split(';') if '' != '' else []
-underlay_workspaces = '/home/tianhaofly/catkin_ws/devel;/opt/ros/noetic'.split(';') if '/home/tianhaofly/catkin_ws/devel;/opt/ros/noetic' != '' else []
+underlay_workspaces = '/home/tianhaofly/Drone_ws_ROS1/devel;/home/tianhaofly/catkin_ws/devel;/opt/ros/noetic'.split(';') if '/home/tianhaofly/Drone_ws_ROS1/devel;/home/tianhaofly/catkin_ws/devel;/opt/ros/noetic' != '' else []

@@ -584,6 +584,19 @@ rosgraph_msgs_generate_messages_nodejs/fast:
 .PHONY : rosgraph_msgs_generate_messages_nodejs/fast
 
 #=============================================================================
+# Target rules for targets named offboard_single_position
+
+# Build rule for target.
+offboard_single_position: cmake_check_build_system
+	$(MAKE) -f CMakeFiles/Makefile2 offboard_single_position
+.PHONY : offboard_single_position
+
+# fast build rule for target.
+offboard_single_position/fast:
+	$(MAKE) -f qr_landing/CMakeFiles/offboard_single_position.dir/build.make qr_landing/CMakeFiles/offboard_single_position.dir/build
+.PHONY : offboard_single_position/fast
+
+#=============================================================================
 # Target rules for targets named rosgraph_msgs_generate_messages_cpp
 
 # Build rule for target.
@@ -654,6 +667,7 @@ help:
 	@echo "... rosgraph_msgs_generate_messages_eus"
 	@echo "... rosgraph_msgs_generate_messages_lisp"
 	@echo "... rosgraph_msgs_generate_messages_nodejs"
+	@echo "... offboard_single_position"
 	@echo "... rosgraph_msgs_generate_messages_cpp"
 	@echo "... roscpp_generate_messages_eus"
 .PHONY : help

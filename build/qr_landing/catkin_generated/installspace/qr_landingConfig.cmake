@@ -156,7 +156,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/tianhaofly/Drone_ws_ROS1/install/lib;/home/tianhaofly/catkin_ws/devel/lib;/opt/ros/noetic/lib)
+    foreach(path /home/tianhaofly/Drone_ws_ROS1/install/lib;/home/tianhaofly/Drone_ws_ROS1/devel/lib;/home/tianhaofly/catkin_ws/devel/lib;/opt/ros/noetic/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
@@ -187,7 +187,7 @@ foreach(t ${qr_landing_EXPORTED_TARGETS})
   endif()
 endforeach()
 
-set(depends "cv_bridge;geometry_msgs;image_transport;rospy;sensor_msgs;std_msgs")
+set(depends "cv_bridge;geometry_msgs;image_transport;rospy;sensor_msgs;std_msgs;roscpp")
 foreach(depend ${depends})
   string(REPLACE " " ";" depend_list ${depend})
   # the package name of the dependency must be kept in a unique variable so that it is not overwritten in recursive calls

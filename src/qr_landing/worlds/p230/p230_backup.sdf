@@ -1,0 +1,639 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+<!--因为购买阿木实验室的P230，因此用阿木实验室的p230作为仿真飞机-->
+  <model name='p230'>
+    <!-- p230 body -->
+
+     <!--base_link-->
+     <!--inertial:惯性标签，定义了整个刚体的属性-->
+     <!--inertia：惯性矩阵标签，定义了物体的质量分布特性-->
+     <!-- 
+          ixx、iyy、izz(对角元素)：绕x，y，z轴的转动惯量
+            值越大，绕改轴旋转越困难
+            计算时与质量到轴的距离平方成正比
+          ixy,ixz,iyz（非对角元素）：惯性积
+            描述质量分布的不对称性
+            当坐标系与物体的主轴对齐时，这些值通常为0
+     -->
+    <link name='base_link'>
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>1.47</mass>
+        <inertia>
+          <ixx>0.011</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.015</iyy>
+          <iyz>0</iyz>
+          <izz>0.021</izz>
+        </inertia>
+      </inertial>
+
+      <!--base_link_inertia_collision-->
+      <!--碰撞检测部分-->
+      <collision name='base_link_inertia_collision'>
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.10 0.10 0.09</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+
+      <!--base_link_inertia_visual-->
+      <!--视觉和链接属性配置-->
+      <visual name='base_link_inertia_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://p230/meshes/p230.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+
+      <!--底部摄像头视觉-->
+      <visual name = "downward_camera_visual">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <geometry>
+          <!-- 设置为圆柱体-->
+          <cylinder>
+            <radius>0.012</radius>
+            <length>0.015</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <!--ambient：环境光-->
+          <ambient>0.5 0.5 0.1 1</ambient>
+          <!--漫反射光-->
+          <diffuse>1 1 1 1</diffuse>
+        </material>
+      </visual>
+
+      <!--底部摄像头传感器-->
+      <sensor name = "downward_camera" type = "camera">
+        <pose>0 0 -0.05 0 3.14159 0</pose>
+          <camera>
+            <!--120度视角：确保在2-3米高度能看到二维码-->
+            <horizontal_fov>2.094</horizontal_fov>
+
+            <!--输出像素为640*480的图像，格式为RGB-->
+            <image>
+              <width>3840</width>
+              <height>2160</height>
+              <format>R8G8B8</format>
+            </image>
+
+            <!-- 室内机器人相机-->
+            <clip>
+              <near>0.05</near><!--5厘米内的物体不显示-->
+              <far>15</far><!--15米外的物体不显示-->
+            </clip>
+
+            <noise>
+              <type>gaussian</type><!--高斯噪声-->
+              <mean>0.0</mean><!--均值：0-->
+              <stddev>0.001</stddev><!--标准差：0.001-->
+            </noise>
+          </camera>
+
+        <always_on>true</always_on><!-- 一直开启-->
+        <update_rate>30</update_rate><!--30Hz更新-->
+        <visualize>1</visualize><!--传感器可视化参数，bool变量，1为true，表示允许传感器在图形界面被观察到-->
+
+        <!--添加mavros插件-->
+        <!-- GStreamdr视频流插件（发送H.264流给QGC）-->
+        <plugin name = "GstCameraPlugin" filename = "libgazebo_gst_camera_plugin.so">
+          <robotNamespace></robotNamespace>
+          <udpHost>127.0.0.1</udpHost>
+          <udpPort>5600</udpPort>
+        </plugin>
+        
+        <!--mavlink相机管理器插件（与QGC通信）-->
+        <plugin name = "camera_manager_plugin" filename = "libgazebo_camera_manager_plugin.so">
+          <robotNamespace>p230</robotNamespace>
+          <interval>1</interval>
+          <width>3840</width>
+          <height>2160</height>
+          <maximum_zoom>8.0</maximum_zoom>
+          <video_uri>udp://127.0.0.1:5600</video_uri>
+          <system_id>1</system_id>
+          <cam_component_id>100</cam_component_id>
+          <mavlink_cam_udp_port>14530</mavlink_cam_udp_port>
+        </plugin>
+        
+        <!--插入照相机插件,我自己实践下来的感受是好像ros的摄像头和mavros会冲突,可能用不了这个摄像头-->
+        <!-- <plugin name = "camera_plugin" filename="libgazebo_ros_camera.so"> -->
+          <!-- <alwaysOn>true</alwaysOn> -->
+          <!-- 始终启用照相机-->
+          <!-- <updateRate>30.0</updateRate> -->
+          <!--30Hz更新-->
+          <!-- <cameraName>p230_downward_camera</cameraName> -->
+          <!--照相机图片-->
+          <!-- <imageTopicName>image_raw</imageTopicName> -->
+          <!--原始数据的话题名称-->
+          <!-- <cameraInfoTopicName>camera_info</cameraInfoTopicName> -->
+          <!--相机标定信息的话题名称-->
+          <!-- <frameName>downward_camera_optical</frameName> -->
+          <!-- 图像数据的坐标系 -->
+
+
+          <!--相机本身信息-->
+          <!-- <CxPrime>640</CxPrime>相机内参 -->
+          <!-- <Cx>640</Cx>x轴倾斜参数 -->
+          <!-- <Cy>360</Cy>y轴倾斜参数 -->
+          <!-- <hackBaseline>0</hackBaseline> -->
+          <!-- <focalLength>369.502083</focalLength>焦距 -->
+          <!-- <distortionK1>0.0</distortionK1> -->
+          <!-- <distortionK2>0.0</distortionK2> -->
+          <!-- <distortionK3>0.0</distortionK3> -->
+          <!-- <distortionT1>0.0</distortionT1> -->
+          <!-- <distortionT2>0.0</distortionT2> -->
+        <!-- </plugin> -->
+      </sensor>
+
+        <!--Bool变量，0为false,即不会Model下的其他link发生碰撞-->
+        <!-- <self_collide>0</self_collide> -->
+        <!--bool变量，0为false,如果为true，则表示本link仅为运动学link-->
+        <!-- <kinematic>0</kinematic> -->
+
+      <gravity>1</gravity>
+      <velocity_decay/>
+      <self_collide>0</self_collide>
+    </link>
+
+    <!--imu连接-->
+    <!--imu_link-->
+    <link name='imu_link'>
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.015</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-05</iyy>
+          <iyz>0</iyz>
+          <izz>1e-05</izz>
+        </inertia>
+      </inertial>
+    </link>
+    
+    <!--imu连接处-->
+    <joint name='imu_joint' type='revolute'>
+      <child>imu_link</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+        <use_parent_model_frame>1</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <!--rotor_0-->
+    <link name='rotor_0'>
+			<pose>0.088388 -0.088388 0.143 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+
+      <!--rotor_0碰撞实验-->
+      <collision name='rotor_0_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.06</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+
+      <!--rotor_0视觉部分-->
+      <visual name='rotor_0_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://p230/meshes/p230_ccw.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <gravity>1</gravity>
+      <velocity_decay/>
+      <self_collide>0</self_collide>
+    </link>
+
+    <!--rotor_0关节部分-->
+    <joint name='rotor_0_joint' type='revolute'>
+      <child>rotor_0</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+        <use_parent_model_frame>1</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <!--rotor_1-->
+    <link name='rotor_1'>
+			<pose>-0.088388 0.088388 0.143 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+
+      <!--rotor_1碰撞部分-->
+      <collision name='rotor_1_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.06</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+
+      <!--rotor_1视觉部分-->
+      <visual name='rotor_1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://p230/meshes/p230_ccw.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <gravity>1</gravity>
+      <velocity_decay/>
+      <self_collide>0</self_collide>
+    </link>
+
+    <!--rotor_1关节部分-->
+    <joint name='rotor_1_joint' type='revolute'>
+      <child>rotor_1</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+        <use_parent_model_frame>1</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <!--rotor_2-->
+    <link name='rotor_2'>
+			<pose>0.088388 0.088388 0.143 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+
+      <!--rotor_2碰撞-->
+      <collision name='rotor_2_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.06</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+
+      <!--rotor_2视觉部分-->
+      <visual name='rotor_2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://p230/meshes/p230_cw.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <gravity>1</gravity>
+      <velocity_decay/>
+      <self_collide>0</self_collide>
+    </link>
+
+    <!--rotor_2关节部分-->
+    <joint name='rotor_2_joint' type='revolute'>
+      <child>rotor_2</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+        <use_parent_model_frame>1</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <!--rotor_3-->
+    <link name='rotor_3'>
+			<pose>-0.088388 -0.088388 0.143 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>9.75e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000273104</iyy>
+          <iyz>0</iyz>
+          <izz>0.000274004</izz>
+        </inertia>
+      </inertial>
+
+      <!--rotor_3碰撞部分-->
+      <collision name='rotor_3_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.005</length>
+            <radius>0.06</radius>
+          </cylinder>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+
+      <!--rotor_3视觉部分-->
+      <visual name='rotor_3_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://p230/meshes/p230_cw.stl</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <gravity>1</gravity>
+      <velocity_decay/>
+      <self_collide>0</self_collide>
+    </link>
+
+    <!--rotor_3关节部分-->
+    <joint name='rotor_3_joint' type='revolute'>
+      <child>rotor_3</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+        <use_parent_model_frame>1</use_parent_model_frame>
+      </axis>
+    </joint>
+
+    <!--加上底部摄像头，用于二维码降落检测（阿木实验室底部没有摄像头，需要自己添加）-->
+    <!--下部摄像头连接处-->
+    <!-- <link name = "downward_camera_link"> -->
+        <!--处于摄像头下0.05米处-，摄像头垂直向下-->
+        <!-- <pose>0 0 -0.05 0 0 0</pose>
+        <inertial>
+          <mass>0.001</mass>
+          <inertia>
+            <ixx>4.15e-6</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>2.407e-6</iyy>
+            <iyz>0</iyz>
+            <izz>2.407e-6</izz>
+          </inertia>
+        </inertial> -->
+
+
+    <!-- </link> -->
+
+    <!-- <joint name = "downward_camera_joint" type = "fixed"> -->
+      <!-- <parent>base_link</parent>主连接处为base_link -->
+      <!-- <child>downward_camera_link</child>辅连接处是downward_camera_link -->
+      <!-- <pose>0 0 -0.05 0 0 0</pose>照相机位置 -->
+      <!-- <axis> -->
+          <!-- <xyz>0 0 1</xyz>xyz标签定义轴的方向，是单位向量，默认值为0 0 1，参考系一般为joint参考系 -->
+          <!--定义joint具体的限制，如果是旋转joint那么就是角度限制，如果是prismatic joint那么就是平移的距离限制-->
+          <!-- <limit> -->
+          <!--因为是fixed joint，所以最低最高均为0-->
+            <!-- <upper>0</upper>
+            <lower>0</lower>
+          </limit>
+      </axis>
+    </joint> -->
+    <!-- 注释掉GPS部分 -->
+    <!-- <include>
+      <uri>model://gps</uri>
+      <pose>0.0 0 0.05 0 0 0</pose>
+      <name>gps</name>
+    </include>
+    <joint name='gps_joint' type='fixed'>
+      <child>gps::link</child>
+      <parent>base_link</parent>
+    </joint> -->
+   
+    <!-- 注释掉缺失的插件 -->
+    
+    <!-- <plugin name='rosbag' filename='libgazebo_multirotor_base_plugin.so'>
+      <robotNamespace></robotNamespace>
+      <linkName>base_link</linkName>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+    </plugin>
+    <plugin name='front_right_motor_model' filename='libgazebo_motor_model.so'>...</plugin>
+    <plugin name='back_left_motor_model' filename='libgazebo_motor_model.so'>...</plugin>
+    <plugin name='front_left_motor_model' filename='libgazebo_motor_model.so'>...</plugin>
+    <plugin name='back_right_motor_model' filename='libgazebo_motor_model.so'>...</plugin>
+    <plugin name='groundtruth_plugin' filename='libgazebo_groundtruth_plugin.so'>...</plugin>
+    <plugin name='magnetometer_plugin' filename='libgazebo_magnetometer_plugin.so'>...</plugin>
+    <plugin name='barometer_plugin' filename='libgazebo_barometer_plugin.so'>...</plugin>
+    <plugin name='mavlink_interface' filename='libgazebo_mavlink_interface.so'>...</plugin>
+    <plugin name='gazebo_imu_plugin' filename='libgazebo_imu_plugin.so'>...</plugin> -->
+   
+    <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
+      <alwaysOn>true</alwaysOn>
+      <updateRate>50.0</updateRate>
+      <bodyName>base_link</bodyName>
+      <!-- 默认是1号机 -->
+      <topicName>/uav1/prometheus/ground_truth</topicName>
+      <gaussianNoise>0.00</gaussianNoise>
+      <frameName>world</frameName>
+      <xyzOffsets>0 0 0</xyzOffsets>
+      <rpyOffsets>0 0 0</rpyOffsets>
+    </plugin>
+
+    <!-- 激光雷达 默认0.4 -->
+    <link name="lidar_link">
+      <pose>0 0 0.05 0 0.0 0</pose>
+      <!-- 物理参数设置 -->
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>4.15e-6</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.407e-6</iyy>
+          <iyz>0</iyz>
+          <izz>2.407e-6</izz>
+        </inertia>
+      </inertial>
+      <!-- 显示参数设置 -->
+      <visual name="visual">
+        <geometry>
+          <box>
+            <size>0.05 0.05 0.03</size>
+          </box>
+        </geometry>
+      </visual>
+      <!-- 传感器参数设置 -->
+      <sensor name="2Dlaser" type="ray">
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <!-- UST-20LX 视场为270度 -->
+              <min_angle>-3.14</min_angle>
+              <max_angle>3.14</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.5</min>
+            <max>5</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.000</stddev>
+          </noise>
+        </ray>
+        <plugin name="laser" filename="libRayPlugin.so" />
+        <plugin name="2Dlidar" filename="libgazebo_ros_laser.so">
+          <topicName>/uav1/scan</topicName>
+          <frameName>/uav1/lidar_link</frameName>
+        </plugin>
+        <always_on>1</always_on>
+        <!-- 更新频率 -->
+        <update_rate>20</update_rate>
+        <visualize>false</visualize>
+      </sensor>
+    </link>
+
+    <joint name="2Dlidar_joint" type="fixed">
+      <child>lidar_link</child>
+      <parent>base_link</parent>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <upper>0</upper>
+          <lower>0</lower>
+        </limit>
+      </axis>
+    </joint>
+
+  </model>
+</sdf>

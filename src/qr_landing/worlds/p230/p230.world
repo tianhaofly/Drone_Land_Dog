@@ -1,24 +1,26 @@
 <?xml version = "1.0" ?>
 <sdf version ="1.7">
     <world name = "p230_world">
-
         <scene>
             <ambient>1.0 1.0 1.0 1</ambient><!--提高环境亮度，因为没有太阳-->
             <background>0.9 0.9 0.9 1</background><!--更亮背景颜色-->
             <shadows>false</shadows><!--关闭阴影取消渲染-->
         </scene>
 
+        <!--添加太阳光源-->
+        <include>
+            <uri>model://sun</uri>
+        </include>
         <!--加载地面-->
         <include>
             <uri>model://ground_plane</uri>
         </include>
 
-        <!--添加太阳光源-->
-        <include>
-            <uri>model://sun</uri>
-        </include>
+        <!-- <include>
+            <uri>model://asphalt_plane</uri>
+        </include> -->
 
-        <!-- 加载P230的c初始化位置-->
+        <!-- 加载P230的初始化位置-->
         <!--移除无人机，已经在p230_px4_mavros中引用-->
         <include>
             <uri>model://p230</uri>
@@ -28,20 +30,31 @@
             <!-- 是否启用阴影 -->
             <static>false</static>
         </include>
-
-        <!--PX4插件-->
-        <!-- <plugin name = "gazebo_controller" filename="libgazebo_motor_model.so">
-            <robotNamespace>/px4</robotNamespace>
-        </plugin> -->
         
         <!--物理引擎设置-->
-        <physics type='ode'>
+        <physics name="default_phyxics" default="0" type='ode'>
+            <gravity>0 0 -9.8066</gravity>
+            <ode>
+                <solver>
+                <type>quick</type>
+                <iters>50</iters>
+                <sor>1.0</sor>
+                <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+                </solver>
+                <constraints>
+                <cfm>0</cfm>
+                <erp>0.2</erp>
+                <contact_max_correcting_vel>100</contact_max_correcting_vel>
+                <contact_surface_layer>0.001</contact_surface_layer>
+                </constraints>
+            </ode>
             <!--最大仿真步长（单位：秒）数值越小越精细-->
-            <max_step_size>0.001</max_step_size>
+            <max_step_size>0.005</max_step_size>
             <!--real_time_factor：实时因子 1.0表示仿真与现实时间同步-->
             <real_time_factor>1</real_time_factor>
             <!--实时更新频率 1秒1000次 1000Hz-->
             <real_time_update_rate>1000</real_time_update_rate>
+            <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
         </physics>
 
     </world>

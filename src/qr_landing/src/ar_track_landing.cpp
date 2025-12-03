@@ -1,67 +1,87 @@
-#include <ros/ros.h>
-#include <std_msgs/Bool.h>
-#include <geometry_msgs/PoseStamped.h>
-#include <mavros_msgs/CommandBool.h>
-#include <mavros_msgs/SetMode.h>
-#include <mavros_msgs/State.h>
-#include <mavros_msgs/PositionTarget.h>
-#include <cmath>
-#include <tf/transform_listener.h>
-#include <nav_msgs/Odometry.h>
-#include <string>
-#include <ar_track_alvar_msgs/AlvarMarkers.h>
+//以下代码参考南京超威飞机公司代码
+#include <ros/ros.h>//ROS核心功能
+#include <std_msgs/Bool.h>//Bool消息类型
+#include <geometry_msgs/PoseStamped.h>//带时间戳的姿势信息
+#include <mavros_msgs/CommandBool.h>//MAVROS解锁服务【解锁/上锁】
+#include <mavros_msgs/SetMode.h>//MAVROS模式设置服务
+#include <mavros_msgs/State.h>//MAVROS状态服务
+#include <mavros_msgs/PositionTarget.h>//位置/速度目标代码
+#include <cmath>//数学函数库
+#include <tf/transform_listener.h>//TF坐标变换
+#include <nav_msgs/Odometry.h>//里程计消息
+#include <string>//字符串处理
+#include <ar_track_alvar_msgs/AlvarMarkers.h>//ArUco标记检测消息
 
 //宏定义，分别表示设置目标物体与无人机相对位置最大允许误差，无人机调整位置时的速度，无人机的飞行高度
-#define MAX_ERROR 0.15
-#define VEL_SET   0.15
-#define ALTITUDE  1.5
+#define MAX_ERROR 0.15//目标物体与无人机的相对位置最大允许误差（米）
+#define VEL_SET   0.15//无人机调整位置的速度（米/秒）
+#define ALTITUDE  1.5//无人机的飞行高度
 
-using namespace std;
+using namespace std;//使用标准命名空间
 
-bool  marker_found     = false;
-int   current_target_id = 8;
-float last_position_x = 0;
-float last_position_y = 0;
+bool  marker_found     = false;//是否检测到Aruco标记
+int   current_target_id = 8;//当下Aruco的标记
+float last_position_x = 0;//无人机最后记录的水平位置X
+float last_position_y = 0;//无人机最后记录的水平位置Y
 
-mavros_msgs::PositionTarget setpoint_raw;
+mavros_msgs::PositionTarget setpoint_raw;//MAVROS控制指令
 
 //定义变量，用于接收无人机的里程计信息
-tf::Quaternion quat; 
-double roll, pitch, yaw;
-float init_position_x_take_off =0;
-float init_position_y_take_off =0;
-float init_position_z_take_off =0;
-bool  flag_init_position = false;
-nav_msgs::Odometry local_pos;
+tf::Quaternion quat; //四元数存储
+double roll, pitch, yaw;//无人机姿态角（欧拉角）
+float init_position_x_take_off =0;//起始初始位置X
+float init_position_y_take_off =0;//起始初始位置Y
+float init_position_z_take_off =0;//起始初始位置Z
+bool  flag_init_position = false;//是否已获取初始位置标志
+nav_msgs::Odometry local_pos;//无人机本地位置
+
+/**
+ * @brief 无人机本地位置回调函数
+ * @param msg 订阅里程计相关信息
+ * 功能：
+ * 1、接受无人机实时位置
+ * 2、记录起飞初始位置（仅第一次）
+ * 3、将四元数转化为欧拉角
+ */
 void local_pos_cb(const nav_msgs::Odometry::ConstPtr& msg)
 {
-    local_pos = *msg;
+    local_pos = *msg;//保存位置信息
+
+	//首次接受有效高度，记录起飞位置
     if (flag_init_position==false && (local_pos.pose.pose.position.z!=0))
     {
-		init_position_x_take_off = local_pos.pose.pose.position.x;
-	    init_position_y_take_off = local_pos.pose.pose.position.y;
-	    init_position_z_take_off = local_pos.pose.pose.position.z;
-        flag_init_position = true;		    
+		init_position_x_take_off = local_pos.pose.pose.position.x;//起始位置x作为初始化位置
+	    init_position_y_take_off = local_pos.pose.pose.position.y;//起始位置y作为初始化位置
+	    init_position_z_take_off = local_pos.pose.pose.position.z;//起始位置z作为初始化位置
+        flag_init_position = true;	//初始化标志位为已记录	    
     }
-    tf::quaternionMsgToTF(local_pos.pose.pose.orientation, quat);	
+	
+	//	四元数转化为欧拉角
+    tf::quaternionMsgToTF(local_pos.pose.pose.orientation, quat);
 	tf::Matrix3x3(quat).getRPY(roll, pitch, yaw);
 }
 
-
-
-mavros_msgs::State current_state;  
+/**
+ * @brief 无人机当下状态订阅的回调函数
+ * @param msg 订阅无人机系统信息
+ * @param current_state 返回当下状态
+ */
+mavros_msgs::State current_state; //记录下当下的状态 
 void state_cb(const mavros_msgs::State::ConstPtr& msg)
 {
-    current_state = *msg;
+    current_state = *msg;//将当下状态返回
 }
 
-
-
-ar_track_alvar_msgs::AlvarMarker marker;	
+ar_track_alvar_msgs::AlvarMarker marker;//记录识别二维码的时间戳、坐标系和序列号
 //检测到的物体坐标值
-double position_detec_x = 0;
-double position_detec_y = 0;
-double position_detec_z = 0;
+double position_detec_x = 0;//检测到x坐标的值
+double position_detec_y = 0;//检测到y坐标的值
+double position_detec_z = 0;//检测到z坐标的值
+
+/**
+ * @brief 记录二维码的回调函数
+ * @param msg 
+ */
 void ar_marker_cb(const ar_track_alvar_msgs::AlvarMarkers::ConstPtr &msg)
 {
 	int count = msg->markers.size();
@@ -90,16 +110,17 @@ void ar_marker_cb(const ar_track_alvar_msgs::AlvarMarkers::ConstPtr &msg)
 	}
 }
 
+//主函数入口
 int main(int argc, char **argv)
 {
-    //初始化节点，名称为visual_throw
+    //初始化节点，名称为“ar_track_landing”
     ros::init(argc, argv, "ar_track_landing");
     
     //创建句柄
     ros::NodeHandle nh;
 	 
 	//订阅无人机状态话题
-	ros::Subscriber state_sub     = nh.subscribe<mavros_msgs::State>("mavros/state", 100, state_cb);
+	ros::Subscriber state_sub = nh.subscribe<mavros_msgs::State>("mavros/state", 100, state_cb);
 		
 	//订阅无人机实时位置信息
     ros::Subscriber local_pos_sub = nh.subscribe<nav_msgs::Odometry>("/mavros/local_position/odom", 100, local_pos_cb);
@@ -122,8 +143,8 @@ int main(int argc, char **argv)
     //等待连接到PX4无人机
     while(ros::ok() && current_state.connected)
     {
-        ros::spinOnce();
-        rate.sleep();
+        ros::spinOnce();//请求进入回调
+        rate.sleep();//保持频率
     }
 
     setpoint_raw.type_mask = 1 + 2 + /*4 + 8 + 16 + 32*/ + 64 + 128 + 256 + 512 /*+ 1024 + 2048*/;
@@ -133,11 +154,12 @@ int main(int argc, char **argv)
 	setpoint_raw.position.z =init_position_z_take_off + ALTITUDE;
 	mavros_setpoint_pos_pub.publish(setpoint_raw);
  
+	//发布初始位置点，建立mavros通信
     for(int i = 100; ros::ok() && i > 0; --i)
     {
-		mavros_setpoint_pos_pub.publish(setpoint_raw);
-        ros::spinOnce();
-        rate.sleep();
+		mavros_setpoint_pos_pub.publish(setpoint_raw);//发布初始位置
+        ros::spinOnce();//处理回调
+        rate.sleep();//等待
     }
     
     //请求offboard模式变量

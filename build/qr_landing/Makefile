@@ -513,6 +513,21 @@ rosgraph_msgs_generate_messages_nodejs/fast:
 .PHONY : rosgraph_msgs_generate_messages_nodejs/fast
 
 # Convenience name for target.
+qr_landing/CMakeFiles/offboard_single_position.dir/rule:
+	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f CMakeFiles/Makefile2 qr_landing/CMakeFiles/offboard_single_position.dir/rule
+.PHONY : qr_landing/CMakeFiles/offboard_single_position.dir/rule
+
+# Convenience name for target.
+offboard_single_position: qr_landing/CMakeFiles/offboard_single_position.dir/rule
+
+.PHONY : offboard_single_position
+
+# fast build rule for target.
+offboard_single_position/fast:
+	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f qr_landing/CMakeFiles/offboard_single_position.dir/build.make qr_landing/CMakeFiles/offboard_single_position.dir/build
+.PHONY : offboard_single_position/fast
+
+# Convenience name for target.
 qr_landing/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule:
 	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f CMakeFiles/Makefile2 qr_landing/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
 .PHONY : qr_landing/CMakeFiles/rosgraph_msgs_generate_messages_cpp.dir/rule
@@ -542,6 +557,33 @@ roscpp_generate_messages_eus/fast:
 	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f qr_landing/CMakeFiles/roscpp_generate_messages_eus.dir/build.make qr_landing/CMakeFiles/roscpp_generate_messages_eus.dir/build
 .PHONY : roscpp_generate_messages_eus/fast
 
+src/offboard_single_position.o: src/offboard_single_position.cpp.o
+
+.PHONY : src/offboard_single_position.o
+
+# target to build an object file
+src/offboard_single_position.cpp.o:
+	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f qr_landing/CMakeFiles/offboard_single_position.dir/build.make qr_landing/CMakeFiles/offboard_single_position.dir/src/offboard_single_position.cpp.o
+.PHONY : src/offboard_single_position.cpp.o
+
+src/offboard_single_position.i: src/offboard_single_position.cpp.i
+
+.PHONY : src/offboard_single_position.i
+
+# target to preprocess a source file
+src/offboard_single_position.cpp.i:
+	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f qr_landing/CMakeFiles/offboard_single_position.dir/build.make qr_landing/CMakeFiles/offboard_single_position.dir/src/offboard_single_position.cpp.i
+.PHONY : src/offboard_single_position.cpp.i
+
+src/offboard_single_position.s: src/offboard_single_position.cpp.s
+
+.PHONY : src/offboard_single_position.s
+
+# target to generate assembly for a file
+src/offboard_single_position.cpp.s:
+	cd /home/tianhaofly/Drone_ws_ROS1/build && $(MAKE) -f qr_landing/CMakeFiles/offboard_single_position.dir/build.make qr_landing/CMakeFiles/offboard_single_position.dir/src/offboard_single_position.cpp.s
+.PHONY : src/offboard_single_position.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -550,6 +592,7 @@ help:
 	@echo "... depend"
 	@echo "... install/strip"
 	@echo "... install"
+	@echo "... list_install_components"
 	@echo "... std_msgs_generate_messages_cpp"
 	@echo "... geometry_msgs_generate_messages_nodejs"
 	@echo "... geometry_msgs_generate_messages_cpp"
@@ -566,7 +609,6 @@ help:
 	@echo "... sensor_msgs_generate_messages_eus"
 	@echo "... roscpp_generate_messages_py"
 	@echo "... std_msgs_generate_messages_lisp"
-	@echo "... list_install_components"
 	@echo "... sensor_msgs_generate_messages_cpp"
 	@echo "... std_msgs_generate_messages_py"
 	@echo "... geometry_msgs_generate_messages_eus"
@@ -575,11 +617,15 @@ help:
 	@echo "... rosgraph_msgs_generate_messages_eus"
 	@echo "... rosgraph_msgs_generate_messages_lisp"
 	@echo "... rosgraph_msgs_generate_messages_nodejs"
+	@echo "... offboard_single_position"
 	@echo "... rosgraph_msgs_generate_messages_cpp"
 	@echo "... test"
 	@echo "... edit_cache"
 	@echo "... roscpp_generate_messages_eus"
 	@echo "... rebuild_cache"
+	@echo "... src/offboard_single_position.o"
+	@echo "... src/offboard_single_position.i"
+	@echo "... src/offboard_single_position.s"
 .PHONY : help
 
 

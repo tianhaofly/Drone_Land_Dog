@@ -1,4 +1,5 @@
 <launch>
+
     <!-- 设置Gazebo模型路径-->
     <env name="GAZEBO_MODEL_PATH"
          value="$(env GAZEBO_MODEL_PATH):$(env HOME)/.gazebo/models:$(find qr_landing)/worlds" />
@@ -19,6 +20,14 @@
     </include>
 
     <!-- 启动MAVROS -->
+    <!--
+        fcu:flight control unit飞控单元的地址
+        udp：// :表示通过UDP协议进行连接
+        14540：本地UDP端口，可以用于与PX4飞控通信
+        127.0.0.1：这是本地回环地址（localhost），表示ROS系统的计算机
+        14557：这是目标飞控单元的端口
+    -->
+    <!--GCS:Ground Control Station地面控制站台-->
     <include file="$(find mavros)/launch/px4.launch">
         <arg name="fcu_url" value="udp://:14540@127.0.0.1:14557"/>
         <arg name="gcs_url" value=""/>
