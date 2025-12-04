@@ -1,0 +1,37 @@
+
+-------------------------------------------------
+#开源楼梯狗workplace1成功行走go2
+# 关闭所有Gazebo相关进程
+pkill -9 gazebo
+pkill -9 gzserver
+pkill -9 gzclient
+pkill -9 roslaunch
+sleep 2
+cd /home/dai/workplace1/rl_sar
+catkin_make
+source devel/setup.bash
+roslaunch rl_sar gazebo.launch rname:=go2
+
+#另一个终端
+source devel/setup.bash
+rosrun rl_sar rl_sim
+
+
+2025.12.4
+一：github导入缺失包
+二：3d实体改名base改为trunk
+三：package文件改名
+四：controller改名
+
+#输入0站起来
+#输入9趴下
+#输入1启动行走
+#QWEASD分别对应速度和旋转
+#R重置
+
+---------------------------------------------------
+
+
+
+
+
