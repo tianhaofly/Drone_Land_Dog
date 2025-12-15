@@ -187,7 +187,7 @@ foreach(t ${qr_landing_EXPORTED_TARGETS})
   endif()
 endforeach()
 
-set(depends "cv_bridge;geometry_msgs;image_transport;rospy;sensor_msgs;std_msgs;roscpp")
+set(depends "cv_bridge;geometry_msgs;image_transport;rospy;sensor_msgs;std_msgs;roscpp;mavros_msgs;nav_msgs;tf;aruco_msgs")
 foreach(depend ${depends})
   string(REPLACE " " ";" depend_list ${depend})
   # the package name of the dependency must be kept in a unique variable so that it is not overwritten in recursive calls

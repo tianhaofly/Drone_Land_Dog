@@ -2,4 +2,3 @@
     <!--启动Offboard模式-->
     <node name ="ar_track_landing" pkg = "qr_landing" type = "ar_track_landing" output = "screen"/>
 </launch>
-s
