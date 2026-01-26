@@ -1,0 +1,12 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/opt/ros/noetic/lib/python3/dist-packages",
+        "/home/tianhaofly/DeepRobotic/isaacgym/python",
+        "/home/tianhaofly/DeepRobotic"
+    ],
+    "python.analysis.extraPaths": [
+        "/opt/ros/noetic/lib/python3/dist-packages",
+        "/home/tianhaofly/DeepRobotic/isaacgym/python",
+        "/home/tianhaofly/DeepRobotic"
+    ]
+}

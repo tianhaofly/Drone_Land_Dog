@@ -48,7 +48,7 @@ int main(int argc, char **argv)
     std::string sub_image_topic;
     nh1.param<int>("dictionary_id", dictionary_id, 10);
     nh1.param<int>("aruco_id", aruco_id, 19);
-    nh1.param<float>("aruco_length", aruco_length, 0.05);
+    nh1.param<float>("aruco_length", aruco_length, 0.3);
     nh1.param<std::string>("camera_param_path", camera_param_path, "/home/tianhaofly/Drone_ws_ROS1/src/qr_landing/config/camera.yaml");
     nh1.param<std::string>("sub_image_topic", sub_image_topic, "/iris/usb_cam/image_raw");
 

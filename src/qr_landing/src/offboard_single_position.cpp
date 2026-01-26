@@ -18,7 +18,7 @@
 #include <geometry_msgs/Twist.h>
 
 //室外宏定义飞行高度2米，室内可适当降低高度
-#define ALTITUDE  2
+#define ALTITUDE  1
 
 mavros_msgs::State current_state;
 void state_cb(const mavros_msgs::State::ConstPtr& msg);

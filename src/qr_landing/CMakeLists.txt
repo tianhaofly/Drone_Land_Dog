@@ -46,14 +46,18 @@ include_directories(
 ###########
 #这里添加C++节点
 # 1. Offboard - 单点位置控制节点（原有节点）
-add_executable(offboard_single_position src/offboard_single_position.cpp)
+add_executable(offboard_single_position 
+               src/offboard_single_position.cpp)
 add_dependencies(offboard_single_position ${catkin_EXPORTED_TARGETS})
 target_link_libraries(offboard_single_position
   ${catkin_LIBRARIES}
 )
 
 # 2. ArUco跟踪降落节点 - 基于二维码的降落控制
-add_executable(ar_track_landing src/ar_track_landing.cpp)
+add_executable(ar_track_landing 
+               src/ar_track_landing.cpp 
+               src/LandingFSM.cpp
+               src/Tools.cpp)
 add_dependencies(ar_track_landing ${catkin_EXPORTED_TARGETS})
 target_link_libraries(ar_track_landing ${catkin_LIBRARIES})
 

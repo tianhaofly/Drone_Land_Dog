@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- ============================== 无人机配置 ============================== -->
+    <arg name="drone_model" default="iris"/>
+    <arg name="drone_x" default="0"/>
+    <arg name="drone_y" default="2.0"/>
+    <arg name="drone_z" default="1.5"/>
+    
+    <!-- ============================== 第一步：生成无人机模型到Gazebo ============================== -->
+    <node name="spawn_drone" pkg="gazebo_ros" type="spawn_model" 
+          args="-sdf -file $(find mavlink_sitl_gazebo)/models/$(arg drone_model)/$(arg drone_model).sdf 
+                -model iris_drone
+                -x $(arg drone_x) -y $(arg drone_y) -z $(arg drone_z)"
+          respawn="false" output="screen"/>
+    
+    <!-- ============================== 第二步：启动PX4连接到已运行的Gazebo ============================== -->
+    <!-- 使用script节点启动PX4，指定正确的连接 -->
+    <node name="px4_connector" pkg="qr_landing" type="px4_connector.py" output="screen"/>
+    
+    <!-- 或者使用命令行 -->
+    <node name="start_px4" pkg="ros" type="sleep" args="2"/>
+    <param name="px4_cmd" 
+           command="bash -c '
+                cd ~/PX4_Autopilot && \
+                source Tools/setup_gazebo.bash $(pwd) $(pwd)/build/px4_sitl_default && \
+                export ROS_PACKAGE_PATH=\$ROS_PACKAGE_PATH:$(pwd):$(pwd)/Tools/sitl_gazebo && \
+                echo \"启动PX4并连接到Gazebo (端口: 11311)...\" && \
+                ./build/px4_sitl_default/bin/px4 -d -s etc/init.d-posix/rcS &
+                sleep 5
+                echo \"PX4已启动，等待Gazebo连接...\"
+           '"/>
+    
+    <!-- ============================== 第三步：等待后启动MAVROS ============================== -->
+    <node name="wait_for_px4" pkg="ros" type="sleep" args="10"/>
+    
+    <include file="$(find mavros)/launch/px4.launch">
+        <arg name="fcu_url" value="udp://:14540@localhost:14557"/>
+        <arg name="gcs_url" value=""/>
+    </include>
+    
+    <!-- ============================== 状态信息 ============================== -->
+    <node name="info" pkg="rostopic" type="rostopic" output="screen"
+          args="echo -n '
+无人机系统状态：
+1. 无人机模型: 已添加到Gazebo
+2. PX4: 正在连接到Gazebo (端口: 11311)
+3. MAVROS: 已启动 (端口: 14557)
+
+如果PX4连接失败，尝试手动连接：
+cd ~/PX4_Autopilot
+./build/px4_sitl_default/bin/px4 -d -s etc/init.d-posix/rcS
+'"/>
+</launch>
