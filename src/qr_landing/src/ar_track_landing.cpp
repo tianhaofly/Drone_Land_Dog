@@ -24,14 +24,14 @@ int main(int argc, char** argv)
 
         if(connected && pos_inited) break;
 
-        if(!connected) ROS_INFO_THROTTLE(2.0, "Waiting for FCU connection...");
-        else if(!pos_inited) ROS_INFO_THROTTLE(2.0, "Waiting for Local Position (GPS/Optic Flow)...");
+        // if(!connected) ROS_INFO_THROTTLE(2.0, "Waiting for FCU connection...");
+        // else if(!pos_inited) ROS_INFO_THROTTLE(2.0, "Waiting for Local Position (GPS/Optic Flow)...");
 
         ros::spinOnce();
         rate.sleep();
     }
     
-    ROS_INFO("FCU Connected and Position Initialized. Starting Task...");
+    // ROS_INFO("FCU Connected and Position Initialized. Starting Task...");
 
     // 4. [任务循环]
     // 这里 fsm.process() 内部已经包含了从 WAIT_CONNECT 到 END 的所有逻辑

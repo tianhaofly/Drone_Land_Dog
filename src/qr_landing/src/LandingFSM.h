@@ -12,12 +12,16 @@
 #include <tf/transform_listener.h>//坐标系监听变换
 #include <tf/transform_datatypes.h>//tf数学库用于计算
 #include <cmath>
+#include <mavros_msgs/Mavlink.h>
+#include <mavros_msgs/CommandLong.h>
+#include <gazebo_msgs/ModelStates.h>
 
 //宏定义
 #define VEL_SET  0.1//速度设置
-#define MAX_ERROR 0.1//最大误差
-#define LANDING_HEIGHT 0.2//锁桨高度
-#define INITIALIZED_ALTITUDE 3.9//初始化悬停高度
+#define PHASE1_ERROR_LIMIT 0.2//第一阶段的误差
+#define MAX_ERROR 0.15//最大误差
+#define LANDING_HEIGHT 0.5//进入第三阶段的临界高度
+#define INITIALIZED_ALTITUDE 5.0//初始化悬停高度
 
 //PID控制类
 class PDController{
@@ -29,15 +33,13 @@ class PDController{
     void reset();//重置pid
     void setParams(double p, double d);//设置pd参数
     void init();//初始化pd参数
-    
+
     private:
         double kp, kd;//比例和微分系数
         double prev_error;//上一次误差
         ros::Time prev_time;//上一次计算时间
         double output_limit;//输出限幅
         bool initialized;//是否初始化时间
-
-
 };
 
 //状态积类
@@ -62,10 +64,12 @@ class LandingFSM{
             //控制模式选择
             bool use_pd_control = true;//true:使用PD控制，false：Bang-Bang控制
             //PD控制器实例
-            PDController pd;//pd控制
+            PDController pd_x,pd_y;//pd控制
             //标志位
             bool marker_found = false;//是否找到二维码
             bool landing_completed = false;//是否降落
+            bool phase1_completed = false;//第一阶段是否完成
+            bool phase2_completed = false;//第二阶段是否完成
             bool disarm_triggered = false;//是否锁桨
 
             //状态成员
@@ -74,6 +78,7 @@ class LandingFSM{
             ros::Time last_request;//最后请求时间
             ros::Time last_trust_time;//稳定计时器
             ros::Time last_marker_time;//最后看到二维码时间
+            ros::Time disarm_start_time;
 
 
             //数据缓存
@@ -103,16 +108,22 @@ class LandingFSM{
             //欧拉角
             double roll,pitch,yaw;
 
+            //狗的速度
+            double go2w_speed_x;
+            double go2w_speed_y;
+
             //回调函数
             void state_cb(const mavros_msgs::State::ConstPtr& msg);//飞控回调函数
             void local_pos_cb(const nav_msgs::Odometry::ConstPtr& msg);//里程计回调
             void ar_pose_cb(const geometry_msgs::PoseStamped::ConstPtr& msg);//二维码回调消息
+            void gazebo_model_cb(const gazebo_msgs::ModelStates::ConstPtr& msg);//go2w速度回调信息
 
             //ROS订阅
-            ros::Subscriber state_sub, local_pos_sub, ar_pos_sub;//飞控状态,本地位置,二维码信息
+            ros::Subscriber state_sub, local_pos_sub, ar_pos_sub, go2w_speed_sub;//飞控状态,本地位置,二维码信息
 
             //ROS发布
             ros::Publisher mavros_setpoint_pos_pub;//发布位置
+            ros::Publisher mavlink_pub;            // MAVLink消息发布者
 
             //ROS服务
             ros::ServiceClient set_mode_client,arming_client;//设置模式服务,解锁上锁服务

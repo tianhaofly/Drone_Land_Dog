@@ -11,6 +11,9 @@ find_package(yaml-cpp REQUIRED)
 # (B) 查找 OpenCV
 find_package(OpenCV REQUIRED)
 
+#(C) 查找Eigen3
+find_package(Eigen3 REQUIRED)
+
 ## Find catkin macros and libraries
 find_package(catkin REQUIRED COMPONENTS
   cv_bridge                 #Opencv与ROS桥接，用于图像处理
@@ -32,6 +35,7 @@ find_package(catkin REQUIRED COMPONENTS
 #catkin包配置，声明包的依赖关系
 catkin_package(
   CATKIN_DEPENDS cv_bridge geometry_msgs image_transport rospy sensor_msgs std_msgs roscpp mavros_msgs nav_msgs tf aruco_msgs
+  DEPENDS OpenCV yaml-cpp Eigen3
 )
 
 #指定头文件目录
@@ -39,6 +43,7 @@ include_directories(
   ${catkin_INCLUDE_DIRS}
   ${OpenCV_INCLUDE_DIRS}
   ${yaml-cpp_INCLUDE_DIRS} 
+  ${EIGEN3_INCLUDE_DIRS}
 )
 
 ###########
@@ -56,14 +61,15 @@ target_link_libraries(offboard_single_position
 # 2. ArUco跟踪降落节点 - 基于二维码的降落控制
 add_executable(ar_track_landing 
                src/ar_track_landing.cpp 
-               src/LandingFSM.cpp
-               src/Tools.cpp)
+               src/LandingFSM.cpp)
 add_dependencies(ar_track_landing ${catkin_EXPORTED_TARGETS})
 target_link_libraries(ar_track_landing ${catkin_LIBRARIES})
 
 # 3. ArUco检测节点 - 摄像头二维码检测和位姿估计
 # 查找OpenCV库（用于aruco_det_node）
-add_executable(aruco_det_node src/aruco_det.cpp)
+add_executable(aruco_det_node 
+               src/aruco_det.cpp
+               src/Tools.cpp)
 add_dependencies(aruco_det_node ${catkin_EXPORTED_TARGETS})
 target_link_libraries(aruco_det_node
   ${catkin_LIBRARIES}
